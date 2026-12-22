@@ -1,0 +1,20 @@
+import HeroSection from '../sections/HeroSection.jsx'
+import AboutSection from '../sections/AboutSection.jsx'
+import WorkSection from '../sections/WorkSection.jsx'
+import ResumeSection from '../sections/ResumeSection.jsx'
+import ContactSection from '../sections/ContactSection.jsx'
+import './home-page.css'
+
+function HomePage() {
+  return (
+    <>
+      <HeroSection />
+      <AboutSection />
+      <WorkSection />
+      <ResumeSection />
+      <ContactSection />
+    </>
+  )
+}
+
+export default HomePage
