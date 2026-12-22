@@ -928,7 +928,9 @@
     margin-inline: auto;
     overflow: hidden;
     border-radius: 20px;
-    background: transparent;
+    background: rgb(255 255 255 / 12%);
+    backdrop-filter: blur(24px) saturate(145%);
+    -webkit-backdrop-filter: blur(24px) saturate(145%);
     isolation: isolate;
   }
 
@@ -938,12 +940,8 @@
     inset: 0;
     border: 1px solid rgb(255 255 255 / 92%);
     border-radius: inherit;
-    background:
-      linear-gradient(135deg, rgb(255 255 255 / 30%), rgb(255 255 255 / 10%)),
-      linear-gradient(315deg, rgb(220 232 246 / 20%), rgb(255 255 255 / 8%));
+    background: linear-gradient(135deg, rgb(255 255 255 / 28%), rgb(245 246 250 / 12%) 52%, rgb(255 255 255 / 20%));
     box-shadow: 0 10px 30px rgb(47 43 61 / 16%), inset 0 1px 0 rgb(255 255 255 / 76%);
-    backdrop-filter: blur(24px) saturate(145%);
-    -webkit-backdrop-filter: blur(24px) saturate(145%);
     content: '';
     pointer-events: none;
   }

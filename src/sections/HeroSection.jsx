@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import { createPortal } from 'react-dom'
 import { motion, useReducedMotion } from 'framer-motion'
 import landingPage from '../assets/Landing page.svg'
 import steam from '../assets/steam_transparent.gif'
@@ -151,19 +152,27 @@ function HeroSection() {
         </nav>
       </motion.div>
     </section>
-      <nav className="mobile-menu" aria-label="Portfolio sections">
-        <img className="mobile-menu__art" src={mobileNavigationArtwork[Math.max(activeMobileIndex, 0)]} alt="" aria-hidden="true" />
-        {navigation.map((item) => (
-          <a
-            className="mobile-menu__link"
-            key={item.href}
-            href={item.href}
-            aria-label={item.label}
-            aria-current={activeMobileSection === item.href ? 'location' : undefined}
-            onClick={() => setActiveMobileSection(item.href)}
+      {createPortal(
+        <nav className="mobile-menu" aria-label="Portfolio sections">
+          <img
+            className="mobile-menu__art"
+            src={mobileNavigationArtwork[Math.max(activeMobileIndex, 0)]}
+            alt=""
+            aria-hidden="true"
           />
-        ))}
-      </nav>
+          {navigation.map((item) => (
+            <a
+              className="mobile-menu__link"
+              key={item.href}
+              href={item.href}
+              aria-label={item.label}
+              aria-current={activeMobileSection === item.href ? 'location' : undefined}
+              onClick={() => setActiveMobileSection(item.href)}
+            />
+          ))}
+        </nav>,
+        document.body,
+      )}
     </>
   )
 }
