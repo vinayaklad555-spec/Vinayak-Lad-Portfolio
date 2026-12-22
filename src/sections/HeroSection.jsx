@@ -154,6 +154,7 @@ function HeroSection() {
     </section>
       {createPortal(
         <nav className="mobile-menu" aria-label="Portfolio sections">
+          <div className="mobile-menu__glass" aria-hidden="true" />
           <img
             className="mobile-menu__art"
             src={mobileNavigationArtwork[Math.max(activeMobileIndex, 0)]}

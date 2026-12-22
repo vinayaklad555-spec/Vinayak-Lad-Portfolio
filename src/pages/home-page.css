@@ -930,18 +930,27 @@
     isolation: isolate;
   }
 
-  .mobile-menu::before {
+  .mobile-menu__glass {
     position: absolute;
     z-index: 0;
     inset: 0;
+    overflow: hidden;
     border: 1px solid rgb(255 255 255 / 92%);
     border-radius: inherit;
-    background: linear-gradient(135deg, rgb(255 255 255 / 52%), rgb(245 246 250 / 38%) 52%, rgb(255 255 255 / 48%));
+    background: rgb(255 255 255 / 18%);
     box-shadow: 0 10px 30px rgb(47 43 61 / 16%), inset 0 1px 0 rgb(255 255 255 / 92%);
     backdrop-filter: blur(100px) saturate(145%);
     -webkit-backdrop-filter: blur(100px) saturate(145%);
-    content: '';
     pointer-events: none;
+  }
+
+  /* Keep the softly lit glass edge from the Figma navigation panels. */
+  .mobile-menu__glass::after {
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    background: linear-gradient(135deg, rgb(255 255 255 / 28%), transparent 52%, rgb(255 255 255 / 18%));
+    content: '';
   }
 
   .mobile-menu__art {
