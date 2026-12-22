@@ -60,6 +60,7 @@ function HeroSection() {
   }, [])
 
   return (
+    <>
     <section className="hero" id="home" aria-labelledby="hero-title">
       <motion.div
         className="hero__stage"
@@ -149,6 +150,7 @@ function HeroSection() {
           ))}
         </nav>
       </motion.div>
+    </section>
       <nav className="mobile-menu" aria-label="Portfolio sections">
         <img className="mobile-menu__art" src={mobileNavigationArtwork[Math.max(activeMobileIndex, 0)]} alt="" aria-hidden="true" />
         {navigation.map((item) => (
@@ -162,7 +164,7 @@ function HeroSection() {
           />
         ))}
       </nav>
-    </section>
+    </>
   )
 }
 
