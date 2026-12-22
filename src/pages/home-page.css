@@ -890,7 +890,13 @@
     width: min(calc(100% - 24px), 400px);
     aspect-ratio: 333 / 73;
     margin-inline: auto;
-    filter: drop-shadow(0 8px 24px rgb(47 43 61 / 18%));
+    overflow: hidden;
+    border: 1px solid rgb(255 255 255 / 82%);
+    border-radius: 20px;
+    background: rgb(255 255 255 / 22%);
+    box-shadow: 0 10px 30px rgb(47 43 61 / 16%), inset 0 1px 0 rgb(255 255 255 / 48%);
+    backdrop-filter: blur(24px) saturate(135%);
+    -webkit-backdrop-filter: blur(24px) saturate(135%);
   }
 
   .mobile-menu__art {
@@ -908,6 +914,7 @@
     width: 20%;
     border-radius: 18px;
     touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
   }
 
   .mobile-menu__link:nth-of-type(1) { left: 0; }
