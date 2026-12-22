@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { motion, useReducedMotion } from 'framer-motion'
 import landingPage from '../assets/Landing page.svg'
 import steam from '../assets/steam_transparent.gif'
@@ -10,6 +10,11 @@ import blueButterfly from '../assets/Animated Blue Butterfly Wingbeats (1).gif'
 import offsetBlueButterfly from '../assets/Animated Blue Butterfly Wingbeats Offset.gif'
 import monarchButterfly from '../assets/Animated Monarch Butterfly Flap Cycle.gif'
 import offsetMonarchButterfly from '../assets/Animated Monarch Butterfly Flap Cycle Offset.gif'
+import navigationHome from '../assets/Navigation Home.svg'
+import navigationAbout from '../assets/Navigation About.svg'
+import navigationWork from '../assets/Navigation Work.svg'
+import navigationResume from '../assets/Navigation Resume.svg'
+import navigationContact from '../assets/Navigation Contact.svg'
 
 const navigation = [
   { label: 'Home', href: '#home' },
@@ -19,10 +24,40 @@ const navigation = [
   { label: 'Contact', href: '#contact' },
 ]
 
+const mobileNavigationArtwork = [
+  navigationHome,
+  navigationAbout,
+  navigationWork,
+  navigationResume,
+  navigationContact,
+]
+
 function HeroSection() {
   const reduceMotion = useReducedMotion()
   const [hoveredSection, setHoveredSection] = useState(null)
+  const [activeMobileSection, setActiveMobileSection] = useState(navigation[0].href)
   const selectedSection = hoveredSection ?? navigation[0].href
+  const activeMobileIndex = navigation.findIndex((item) => item.href === activeMobileSection)
+
+  useEffect(() => {
+    const sections = navigation
+      .map((item) => document.querySelector(item.href))
+      .filter(Boolean)
+
+    const observer = new IntersectionObserver((entries) => {
+      const visibleSection = entries
+        .filter((entry) => entry.isIntersecting)
+        .sort((first, second) => second.intersectionRatio - first.intersectionRatio)[0]
+
+      if (visibleSection) setActiveMobileSection(`#${visibleSection.target.id}`)
+    }, {
+      rootMargin: '-20% 0px -60% 0px',
+      threshold: [0, 0.1, 0.25, 0.5, 0.75, 1],
+    })
+
+    sections.forEach((section) => observer.observe(section))
+    return () => observer.disconnect()
+  }, [])
 
   return (
     <section className="hero" id="home" aria-labelledby="hero-title">
@@ -115,8 +150,16 @@ function HeroSection() {
         </nav>
       </motion.div>
       <nav className="mobile-menu" aria-label="Portfolio sections">
+        <img className="mobile-menu__art" src={mobileNavigationArtwork[Math.max(activeMobileIndex, 0)]} alt="" aria-hidden="true" />
         {navigation.map((item) => (
-          <a key={item.href} href={item.href}>{item.label}</a>
+          <a
+            className="mobile-menu__link"
+            key={item.href}
+            href={item.href}
+            aria-label={item.label}
+            aria-current={activeMobileSection === item.href ? 'location' : undefined}
+            onClick={() => setActiveMobileSection(item.href)}
+          />
         ))}
       </nav>
     </section>
