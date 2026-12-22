@@ -876,6 +876,42 @@
 }
 
 @media (max-width: 900px) {
+  :root {
+    --page-gutter: 16px;
+  }
+
+  .section-wrap {
+    width: 100%;
+  }
+
+  .about::before,
+  .contact__inner::before {
+    display: none;
+  }
+
+  .about {
+    padding-inline: 16px;
+  }
+
+  .work {
+    padding-inline: 16px;
+    border-inline: 0;
+  }
+
+  .resume {
+    padding-inline: 16px;
+    border-inline: 0;
+  }
+
+  .contact__inner {
+    width: 100%;
+    padding-inline: 16px;
+  }
+
+  .about__butterfly {
+    left: 16px;
+  }
+
   .desktop-menu {
     display: none;
   }
