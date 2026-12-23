@@ -777,7 +777,7 @@
 .contact__signature {
   position: absolute;
   z-index: 1;
-  bottom: 10rem;
+  bottom: 11.25rem;
   left: 50%;
   width: 140%;
   max-width: none;
