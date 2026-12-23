@@ -4,7 +4,7 @@ import { AnimatePresence, motion } from 'framer-motion'
 function AppLayout() {
   const location = useLocation()
   const outlet = useOutlet()
-  const routeKey = `${location.pathname}${location.search}${location.hash}`
+  const routeKey = location.pathname
 
   const finishPageTransition = (definition) => {
     if (definition?.opacity !== 1) return

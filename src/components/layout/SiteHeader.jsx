@@ -15,6 +15,13 @@ function SiteHeader({ revealAfterHero = false }) {
     window.scrollTo({ top, behavior: 'smooth' })
   }
 
+  const returnToHome = (event) => {
+    if (window.location.pathname !== '/') return
+
+    event.preventDefault()
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+  }
+
   useEffect(() => {
     if (!revealAfterHero) {
       setIsVisible(true)
@@ -41,7 +48,7 @@ function SiteHeader({ revealAfterHero = false }) {
       aria-hidden={revealAfterHero && !isVisible}
     >
       <div className="site-header__inner">
-        <Link className="site-header__brand" to="/" aria-label="Vinayak Lad home">
+        <Link className="site-header__brand" to="/" onClick={returnToHome} aria-label="Vinayak Lad home">
           <span className="site-header__mark">
             <img src={logoMark} alt="" />
           </span>
