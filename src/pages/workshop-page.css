@@ -70,7 +70,7 @@
 
 .workshop-hero__butterfly {
   position: absolute;
-  top: clamp(70px, 6vw, 96px);
+  top: clamp(110px, 7.8vw, 136px);
   left: 6.5%;
   width: clamp(44px, 3.6vw, 56px);
   mix-blend-mode: hard-light;
