@@ -72,7 +72,7 @@
   position: absolute;
   top: clamp(70px, 6vw, 96px);
   left: 6.5%;
-  width: clamp(48px, 4vw, 62px);
+  width: clamp(44px, 3.6vw, 56px);
   mix-blend-mode: hard-light;
   transform: scaleX(-1) rotate(-8deg);
 }
