@@ -7,6 +7,7 @@ import frontGlass from '../assets/Front Glass.svg'
 import stickers from '../assets/Stickers.svg'
 import blueButterfly from '../assets/Animated Blue Butterfly Wingbeats (1).gif'
 import SectionHeading from '../components/ui/SectionHeading.jsx'
+import { Link } from 'react-router-dom'
 
 function ResumeSection() {
   const [isFolderOpen, setIsFolderOpen] = useState(false)
@@ -17,7 +18,8 @@ function ResumeSection() {
         <SectionHeading title="Some other work" id="resume-title" />
       </div>
       <img className="resume__butterfly" src={blueButterfly} alt="" aria-hidden="true" />
-      <div
+      <Link
+        to="/workshop"
         className={`resume__folder${isFolderOpen ? ' is-open' : ''}`}
         onPointerEnter={(event) => { if (event.pointerType !== 'touch') setIsFolderOpen(true) }}
         onPointerLeave={() => setIsFolderOpen(false)}
@@ -25,9 +27,7 @@ function ResumeSection() {
         onBlur={(event) => {
           if (!event.currentTarget.contains(event.relatedTarget)) setIsFolderOpen(false)
         }}
-        tabIndex={0}
-        role="img"
-        aria-label="Illustrated folder with design projects. Hover or focus to lift the projects out of the folder."
+        aria-label="Open the Workshop page"
       >
         <img className="resume__back-panel" src={backPanel} alt="" />
         <div className="resume__folder-album-wrap">
@@ -45,7 +45,7 @@ function ResumeSection() {
         <div className="resume__glass-blur" aria-hidden="true" />
         <img className="resume__front-glass" src={frontGlass} alt="" />
         <img className="resume__stickers" src={stickers} alt="" />
-      </div>
+      </Link>
       <div className="resume__copy project-card__caption">
         <h3>The Creative Corner</h3>
         <p className="project-card__description">A little collection of things I love, explore and enjoy beyond pixels. From side projects and favourite reads to music, art and random creative experiments.</p>

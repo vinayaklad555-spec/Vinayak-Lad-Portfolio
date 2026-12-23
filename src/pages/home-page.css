@@ -689,7 +689,7 @@
 .contact__inner {
   position: relative;
   width: min(calc(100% - (var(--page-gutter) * 2)), 1230px);
-  min-height: clamp(820px, 58.3vw, 1120px);
+  min-height: clamp(820px, 48vw, 960px);
   margin-inline: auto;
   padding: 9rem clamp(28px, 5.56vw, 80px);
 }
@@ -772,7 +772,7 @@
 .contact__signature {
   position: absolute;
   z-index: 1;
-  bottom: 10rem;
+  bottom: 14rem;
   left: 50%;
   width: 140%;
   max-width: none;
@@ -836,7 +836,7 @@
 .contact__illustration {
   position: absolute;
   z-index: 2;
-  bottom: 4rem;
+  bottom: 8rem;
   left: 50%;
   width: min(48%, 590px);
   max-width: none;
@@ -1191,6 +1191,7 @@
   }
 
   .contact__illustration {
+    bottom: 4rem;
     width: min(90%, 420px);
   }
 }
