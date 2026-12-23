@@ -6,6 +6,7 @@ import vinayakWordmark from '../assets/Vinayak.svg'
 import gardenBackground from '../assets/Vibrant 3D Garden Rock Garden 2.svg'
 import ellipseGlow from '../assets/Ellipse 2.svg'
 import SectionHeading from '../components/ui/SectionHeading.jsx'
+import './contact-section.css'
 
 function ContactSection() {
   return (

@@ -8,6 +8,7 @@ import emailButtonHover from '../assets/Email me button State=Hover.svg'
 import SectionHeading from '../components/ui/SectionHeading.jsx'
 import SectionDescription from '../components/ui/SectionDescription.jsx'
 import SiteHeader from '../components/layout/SiteHeader.jsx'
+import ContactSection from '../sections/ContactSection.jsx'
 import './workshop-page.css'
 
 function WorkshopPage() {
@@ -36,6 +37,7 @@ function WorkshopPage() {
           <img className="workshop-hero__shinchan" src={shinchan} alt="Shinchan dancing." />
         </section>
       </main>
+      <ContactSection />
     </div>
   )
 }
