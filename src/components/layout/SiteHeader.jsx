@@ -6,6 +6,15 @@ import './site-header.css'
 function SiteHeader({ revealAfterHero = false }) {
   const [isVisible, setIsVisible] = useState(!revealAfterHero)
 
+  const scrollToRecentWork = (event) => {
+    const target = document.getElementById('work-title')
+    if (!target) return
+
+    event.preventDefault()
+    const top = target.getBoundingClientRect().top + window.scrollY - 86
+    window.scrollTo({ top, behavior: 'smooth' })
+  }
+
   useEffect(() => {
     if (!revealAfterHero) {
       setIsVisible(true)
@@ -39,7 +48,7 @@ function SiteHeader({ revealAfterHero = false }) {
           <span className="site-header__name">VINAYAK LAD</span>
         </Link>
         <nav className="site-header__nav" aria-label="Main navigation">
-          <Link to="/#work">WORK</Link>
+          <Link to="/#work-title" onClick={scrollToRecentWork}>WORK</Link>
           <Link to="/workshop">WORKSHOP</Link>
           <span className="site-header__resume" aria-disabled="true">RESUME</span>
         </nav>
