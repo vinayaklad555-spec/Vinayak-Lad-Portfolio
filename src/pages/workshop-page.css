@@ -158,7 +158,7 @@
 
 .workshop-button:hover .workshop-button__shine::after,
 .workshop-button:focus-visible .workshop-button__shine::after {
-  animation: workshop-button-glint-hover 10s cubic-bezier(0.2, 0.72, 0.2, 1) both;
+  animation: workshop-button-glint-hover 20s linear both;
 }
 
 @keyframes workshop-button-glint {
