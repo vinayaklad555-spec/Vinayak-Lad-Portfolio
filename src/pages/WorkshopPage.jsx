@@ -36,10 +36,12 @@ function WorkshopPage() {
             <Link className="workshop-button" to="/#resume" aria-label="Download resume">
               <img className="workshop-button__default" src={resumeButton} alt="" />
               <img className="workshop-button__hover" src={resumeButtonHover} alt="" />
+              <span className="workshop-button__shine" aria-hidden="true" />
             </Link>
             <a className="workshop-button" href="mailto:vinayaklad796@gmail.com" aria-label="Email me">
               <img className="workshop-button__default" src={emailButton} alt="" />
               <img className="workshop-button__hover" src={emailButtonHover} alt="" />
+              <span className="workshop-button__shine" aria-hidden="true" />
             </a>
           </div>
           <img className="workshop-hero__shinchan" src={shinchan} alt="Shinchan dancing." />

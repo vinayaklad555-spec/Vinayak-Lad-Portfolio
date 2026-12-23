@@ -106,26 +106,35 @@
   transition: opacity 280ms cubic-bezier(0.2, 0.72, 0.2, 1);
 }
 
-.workshop-button::after {
+.workshop-button__shine {
   position: absolute;
   z-index: 2;
-  inset: 7% 4% 19%;
+  inset: 8% 5% 20%;
+  overflow: hidden;
   border-radius: 10px;
+  pointer-events: none;
+}
+
+.workshop-button__shine::after {
+  position: absolute;
+  top: -15%;
+  bottom: -15%;
+  left: 0;
+  width: 42%;
   background: linear-gradient(
     108deg,
-    transparent 28%,
-    rgb(255 255 255 / 0%) 39%,
-    rgb(255 255 255 / 64%) 50%,
-    rgb(255 255 255 / 0%) 61%,
-    transparent 72%
+    transparent 18%,
+    rgb(255 255 255 / 0%) 36%,
+    rgb(255 255 255 / 62%) 50%,
+    rgb(255 255 255 / 0%) 64%,
+    transparent 82%
   );
   content: '';
   filter: blur(2px);
   mix-blend-mode: screen;
   opacity: 0;
-  pointer-events: none;
-  transform: translateX(-145%) skewX(-16deg);
-  animation: workshop-button-glint 4.6s ease-in-out infinite;
+  transform: translateX(-120%) skewX(-16deg);
+  animation: workshop-button-glint 7.2s ease-in-out infinite;
 }
 
 .workshop-button__hover {
@@ -147,23 +156,23 @@
   transform: translateY(5px) scale(0.99);
 }
 
-.workshop-button:hover::after,
-.workshop-button:focus-visible::after {
-  animation: workshop-button-glint-hover 850ms cubic-bezier(0.2, 0.72, 0.2, 1) both;
+.workshop-button:hover .workshop-button__shine::after,
+.workshop-button:focus-visible .workshop-button__shine::after {
+  animation: workshop-button-glint-hover 2.1s cubic-bezier(0.2, 0.72, 0.2, 1) both;
 }
 
 @keyframes workshop-button-glint {
-  0%, 63% { opacity: 0; transform: translateX(-145%) skewX(-16deg); }
-  69% { opacity: 0.8; }
-  83% { opacity: 0.75; transform: translateX(145%) skewX(-16deg); }
-  88%, 100% { opacity: 0; transform: translateX(145%) skewX(-16deg); }
+  0%, 65% { opacity: 0; transform: translateX(-120%) skewX(-16deg); }
+  72% { opacity: 0.8; }
+  91% { opacity: 0.75; transform: translateX(300%) skewX(-16deg); }
+  96%, 100% { opacity: 0; transform: translateX(300%) skewX(-16deg); }
 }
 
 @keyframes workshop-button-glint-hover {
-  0% { opacity: 0; transform: translateX(-145%) skewX(-16deg); }
+  0% { opacity: 0; transform: translateX(-120%) skewX(-16deg); }
   22% { opacity: 0.9; }
-  78% { opacity: 0.75; transform: translateX(145%) skewX(-16deg); }
-  100% { opacity: 0; transform: translateX(145%) skewX(-16deg); }
+  78% { opacity: 0.75; transform: translateX(300%) skewX(-16deg); }
+  100% { opacity: 0; transform: translateX(300%) skewX(-16deg); }
 }
 
 .workshop-hero__shinchan {
@@ -252,7 +261,7 @@
     transition: none;
   }
 
-  .workshop-button::after {
+  .workshop-button__shine::after {
     animation: none;
   }
 }
