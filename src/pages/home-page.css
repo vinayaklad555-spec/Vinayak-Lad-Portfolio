@@ -777,7 +777,7 @@
 .contact__signature {
   position: absolute;
   z-index: 1;
-  bottom: 9rem;
+  bottom: 11rem;
   left: 50%;
   width: 140%;
   max-width: none;
@@ -841,7 +841,7 @@
 .contact__illustration {
   position: absolute;
   z-index: 2;
-  bottom: 3rem;
+  bottom: 5rem;
   left: 50%;
   width: min(48%, 590px);
   max-width: none;
