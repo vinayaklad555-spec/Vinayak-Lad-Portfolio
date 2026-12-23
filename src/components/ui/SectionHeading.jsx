@@ -1,8 +1,8 @@
-function SectionHeading({ eyebrow, title, id }) {
+function SectionHeading({ eyebrow, title, id, as: Heading = 'h2' }) {
   return (
     <>
       {eyebrow && <p className="section-kicker">{eyebrow}</p>}
-      <h2 className="section-title" id={id}>{title}</h2>
+      <Heading className="section-title" id={id}>{title}</Heading>
     </>
   )
 }

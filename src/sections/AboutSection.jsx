@@ -5,6 +5,7 @@ import cardHolder from '../assets/Card holder.svg'
 import profilePhoto from '../assets/Profile image.svg'
 import titleButterfly from '../assets/Animated Blue Butterfly Wingbeats Offset.gif'
 import SectionHeading from '../components/ui/SectionHeading.jsx'
+import SectionDescription from '../components/ui/SectionDescription.jsx'
 import PixelDissolve from '../components/ui/PixelDissolve.jsx'
 
 function AboutSection() {
@@ -22,7 +23,7 @@ function AboutSection() {
         transition={{ duration: 0.55 }}
       >
         <SectionHeading title="A little about me" id="about-title" />
-        <p>
+        <SectionDescription className="about__description">
           Hey, I’m Vinayak Hiru Lad — a Product Designer with 2.5+ years of experience
           designing digital products across SaaS, CRM, web and mobile. I enjoy turning
           complex problems into simple, intuitive experiences. From crafting user-friendly
@@ -32,7 +33,7 @@ function AboutSection() {
           users. Beyond design, I’m a curious learner, a tech enthusiast and someone who
           enjoys exploring new ideas, discovering cool tools and finding inspiration in the
           little things.
-        </p>
+        </SectionDescription>
       </motion.div>
       <motion.div
         className="about__portrait"

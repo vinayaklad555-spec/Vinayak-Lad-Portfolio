@@ -54,18 +54,17 @@
 
 .workshop-main {
   position: relative;
-  width: min(86%, 1230px);
+  width: min(calc(100% - (var(--page-gutter) * 2)), 1230px);
   min-height: calc(100vh - 86px);
   margin-inline: auto;
-  border-inline: 1px solid transparent;
-  border-image: linear-gradient(180deg, rgb(47 43 61 / 2%), rgb(47 43 61 / 8%)) 1;
+  border-inline: 1px solid var(--color-divider);
+  border-bottom: 1px solid var(--color-divider);
 }
 
 .workshop-hero {
   position: relative;
   min-height: 670px;
-  padding: clamp(210px, 16.5vw, 250px) 4.5% 84px;
-  border-bottom: 1px solid rgb(47 43 61 / 8%);
+  padding: 16rem clamp(28px, 5.56vw, 80px) 10rem;
 }
 
 .workshop-hero__butterfly {
@@ -76,21 +75,8 @@
   transform: scaleX(-1);
 }
 
-.workshop-hero h1 {
-  margin: 0;
-  color: #454254;
-  font-family: var(--font-display);
-  font-size: clamp(58px, 6.3vw, 86px);
-  font-weight: 400;
-  line-height: 1.08;
-}
-
 .workshop-hero__description {
   max-width: 100%;
-  margin: 32px 0 0;
-  color: #898692;
-  font-size: clamp(15px, 1.15vw, 18px);
-  line-height: 1.5;
 }
 
 .workshop-hero__actions {
@@ -165,14 +151,9 @@
     letter-spacing: 0.12em;
   }
 
-  .workshop-main {
-    width: calc(100% - 32px);
-    border-inline: 0;
-  }
-
   .workshop-hero {
     min-height: 650px;
-    padding: 185px 8px 80px;
+    padding: 12rem 16px 7rem;
   }
 
   .workshop-hero__butterfly {
@@ -180,13 +161,8 @@
     left: 8px;
   }
 
-  .workshop-hero h1 {
-    font-size: clamp(48px, 13vw, 68px);
-  }
-
   .workshop-hero__description {
-    margin-top: 22px;
-    font-size: 15px;
+    font-size: 0.96rem;
   }
 
   .workshop-hero__actions {

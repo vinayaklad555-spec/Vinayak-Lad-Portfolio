@@ -347,12 +347,17 @@
   letter-spacing: 0;
 }
 
-.about__copy > p:not(.section-kicker) {
-  max-width: 650px;
+.section-description {
   margin: 1.3rem 0 0;
   color: #777581;
+  font-family: var(--font-body);
   font-size: 0.96rem;
+  font-weight: 400;
   line-height: 1.8;
+}
+
+.about__description {
+  max-width: 650px;
 }
 
 .about__portrait {
