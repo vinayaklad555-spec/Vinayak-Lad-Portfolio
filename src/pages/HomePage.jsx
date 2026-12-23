@@ -9,7 +9,7 @@ import './home-page.css'
 function HomePage() {
   return (
     <div className="home-page">
-      <SiteHeader />
+      <SiteHeader revealAfterHero />
       <HeroSection />
       <AboutSection />
       <WorkSection />
