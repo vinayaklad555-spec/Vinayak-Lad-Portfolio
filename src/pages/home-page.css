@@ -5,6 +5,10 @@
   scroll-margin-top: 0;
 }
 
+.home-page .hero__brand {
+  display: none;
+}
+
 .sr-only {
   position: absolute;
   overflow: hidden;

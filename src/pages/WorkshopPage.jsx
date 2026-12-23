@@ -1,5 +1,4 @@
 import { Link } from 'react-router-dom'
-import logoMark from '../assets/Logo Main.svg'
 import monarchButterfly from '../assets/Animated Monarch Butterfly Flap Cycle.gif'
 import shinchan from '../assets/Shinchan gif.svg'
 import resumeButton from '../assets/Dowonload Reusme button State=Primary.svg'
@@ -8,23 +7,13 @@ import emailButton from '../assets/Email me button State=Secondary.svg'
 import emailButtonHover from '../assets/Email me button State=Hover.svg'
 import SectionHeading from '../components/ui/SectionHeading.jsx'
 import SectionDescription from '../components/ui/SectionDescription.jsx'
+import SiteHeader from '../components/layout/SiteHeader.jsx'
 import './workshop-page.css'
 
 function WorkshopPage() {
   return (
     <div className="workshop-page">
-      <header className="workshop-header">
-        <Link className="workshop-header__brand" to="/" aria-label="Vinayak Lad home">
-          <img src={logoMark} alt="" />
-          <span>VINAYAK LAD</span>
-        </Link>
-        <nav className="workshop-header__nav" aria-label="Main navigation">
-          <Link to="/#work">WORK</Link>
-          <a href="#workshop-title" aria-current="page">WORKSHOP</a>
-          <Link to="/#resume">RESUME</Link>
-        </nav>
-      </header>
-
+      <SiteHeader />
       <main className="workshop-main">
         <section className="workshop-hero" aria-labelledby="workshop-title">
           <img className="workshop-hero__butterfly" src={monarchButterfly} alt="" aria-hidden="true" />

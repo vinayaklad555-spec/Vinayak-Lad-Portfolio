@@ -3,17 +3,19 @@ import AboutSection from '../sections/AboutSection.jsx'
 import WorkSection from '../sections/WorkSection.jsx'
 import ResumeSection from '../sections/ResumeSection.jsx'
 import ContactSection from '../sections/ContactSection.jsx'
+import SiteHeader from '../components/layout/SiteHeader.jsx'
 import './home-page.css'
 
 function HomePage() {
   return (
-    <>
+    <div className="home-page">
+      <SiteHeader />
       <HeroSection />
       <AboutSection />
       <WorkSection />
       <ResumeSection />
       <ContactSection />
-    </>
+    </div>
   )
 }
 
