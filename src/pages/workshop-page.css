@@ -30,6 +30,7 @@
   width: 62px;
   height: 46px;
   object-fit: contain;
+  filter: brightness(0);
 }
 
 .workshop-header__nav {
@@ -70,9 +71,10 @@
 .workshop-hero__butterfly {
   position: absolute;
   top: clamp(70px, 6vw, 96px);
-  left: 4.5%;
-  width: 44px;
-  transform: scaleX(-1);
+  left: 10%;
+  width: clamp(58px, 5vw, 76px);
+  mix-blend-mode: hard-light;
+  transform: scaleX(-1) rotate(-8deg);
 }
 
 .workshop-hero__description {
@@ -86,34 +88,34 @@
 }
 
 .workshop-button {
-  display: inline-flex;
-  min-width: 220px;
-  min-height: 58px;
-  align-items: center;
-  justify-content: center;
-  padding: 10px 24px;
-  border: 2px solid rgb(47 43 61 / 12%);
-  border-radius: 12px;
-  box-shadow: 0 6px 0 #171717;
-  color: #17151d;
-  font-family: "Bitcount Prop Single", var(--font-body), sans-serif;
-  font-size: 18px;
-  text-decoration: none;
-  transition: transform 160ms ease, box-shadow 160ms ease;
+  position: relative;
+  display: block;
+  width: clamp(180px, 15vw, 224px);
+  aspect-ratio: 224 / 61;
+  flex: 0 0 auto;
 }
 
-.workshop-button:hover {
-  box-shadow: 0 3px 0 #171717;
-  transform: translateY(3px);
+.workshop-button img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  transition: opacity 150ms ease;
 }
 
-.workshop-button--primary {
-  border-color: #a451ff;
-  background: linear-gradient(135deg, #d292ff 0%, #b16bfa 100%);
+.workshop-button__hover {
+  opacity: 0;
 }
 
-.workshop-button--secondary {
-  background: linear-gradient(135deg, #f4f4f4 0%, #dedede 100%);
+.workshop-button:hover .workshop-button__default,
+.workshop-button:focus-visible .workshop-button__default {
+  opacity: 0;
+}
+
+.workshop-button:hover .workshop-button__hover,
+.workshop-button:focus-visible .workshop-button__hover {
+  opacity: 1;
 }
 
 .workshop-hero__shinchan {
@@ -158,7 +160,8 @@
 
   .workshop-hero__butterfly {
     top: 72px;
-    left: 8px;
+    left: 16px;
+    width: 58px;
   }
 
   .workshop-hero__description {
