@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom'
 import logoMark from '../assets/Logo Main.svg'
 import monarchButterfly from '../assets/Animated Monarch Butterfly Flap Cycle.gif'
-import shinchan from '../assets/Shinchan gif.gif'
+import shinchan from '../assets/Shinchan gif.svg'
 import resumeButton from '../assets/Dowonload Reusme button State=Primary.svg'
 import resumeButtonHover from '../assets/Dowonload Reusme button State=hover.svg'
 import emailButton from '../assets/Email me button State=Secondary.svg'

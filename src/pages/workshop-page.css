@@ -125,6 +125,15 @@
   width: clamp(105px, 10vw, 150px);
   height: auto;
   filter: drop-shadow(0 5px 4px rgb(47 43 61 / 12%));
+  transform-origin: 50% 90%;
+  animation: workshop-shinchan-dance 2.4s ease-in-out infinite;
+}
+
+@keyframes workshop-shinchan-dance {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  25% { transform: translateY(-5px) rotate(3deg); }
+  50% { transform: translateY(0) rotate(0deg); }
+  75% { transform: translateY(-3px) rotate(-3deg); }
 }
 
 @media (max-width: 680px) {
@@ -182,5 +191,11 @@
     right: 8px;
     bottom: 26px;
     width: 105px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .workshop-hero__shinchan {
+    animation: none;
   }
 }
