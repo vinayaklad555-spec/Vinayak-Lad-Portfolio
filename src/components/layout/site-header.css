@@ -101,13 +101,18 @@
   gap: clamp(28px, 4.2vw, 64px);
 }
 
-.site-header__nav a {
+.site-header__nav a,
+.site-header__resume {
+  display: inline-block;
   color: #85828f;
   font-family: var(--font-body);
   font-size: 12px;
   font-weight: 600;
   letter-spacing: 0.3em;
   text-decoration: none;
+}
+
+.site-header__nav a {
   transition: color 180ms ease;
 }
 
@@ -153,6 +158,11 @@
   }
 
   .site-header__nav a {
+    font-size: 8px;
+    letter-spacing: 0.12em;
+  }
+
+  .site-header__resume {
     font-size: 8px;
     letter-spacing: 0.12em;
   }

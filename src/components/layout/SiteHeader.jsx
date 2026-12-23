@@ -41,7 +41,7 @@ function SiteHeader({ revealAfterHero = false }) {
         <nav className="site-header__nav" aria-label="Main navigation">
           <Link to="/#work">WORK</Link>
           <Link to="/workshop">WORKSHOP</Link>
-          <Link to="/#resume">RESUME</Link>
+          <span className="site-header__resume" aria-disabled="true">RESUME</span>
         </nav>
       </div>
     </header>
