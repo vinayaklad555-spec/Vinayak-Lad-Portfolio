@@ -841,7 +841,7 @@
 .contact__illustration {
   position: absolute;
   z-index: 2;
-  bottom: 8rem;
+  bottom: 4rem;
   left: 50%;
   width: min(48%, 590px);
   max-width: none;
