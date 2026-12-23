@@ -93,6 +93,8 @@
   width: clamp(180px, 15vw, 224px);
   aspect-ratio: 224 / 61;
   flex: 0 0 auto;
+  border-radius: 14px;
+  transition: transform 320ms cubic-bezier(0.2, 0.72, 0.2, 1);
 }
 
 .workshop-button img {
@@ -101,7 +103,29 @@
   width: 100%;
   height: 100%;
   max-width: none;
-  transition: opacity 150ms ease;
+  transition: opacity 280ms cubic-bezier(0.2, 0.72, 0.2, 1);
+}
+
+.workshop-button::after {
+  position: absolute;
+  z-index: 2;
+  inset: 7% 4% 19%;
+  border-radius: 10px;
+  background: linear-gradient(
+    108deg,
+    transparent 28%,
+    rgb(255 255 255 / 0%) 39%,
+    rgb(255 255 255 / 64%) 50%,
+    rgb(255 255 255 / 0%) 61%,
+    transparent 72%
+  );
+  content: '';
+  filter: blur(2px);
+  mix-blend-mode: screen;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(-145%) skewX(-16deg);
+  animation: workshop-button-glint 4.6s ease-in-out infinite;
 }
 
 .workshop-button__hover {
@@ -116,6 +140,30 @@
 .workshop-button:hover .workshop-button__hover,
 .workshop-button:focus-visible .workshop-button__hover {
   opacity: 1;
+}
+
+.workshop-button:hover,
+.workshop-button:focus-visible {
+  transform: translateY(5px) scale(0.99);
+}
+
+.workshop-button:hover::after,
+.workshop-button:focus-visible::after {
+  animation: workshop-button-glint-hover 850ms cubic-bezier(0.2, 0.72, 0.2, 1) both;
+}
+
+@keyframes workshop-button-glint {
+  0%, 63% { opacity: 0; transform: translateX(-145%) skewX(-16deg); }
+  69% { opacity: 0.8; }
+  83% { opacity: 0.75; transform: translateX(145%) skewX(-16deg); }
+  88%, 100% { opacity: 0; transform: translateX(145%) skewX(-16deg); }
+}
+
+@keyframes workshop-button-glint-hover {
+  0% { opacity: 0; transform: translateX(-145%) skewX(-16deg); }
+  22% { opacity: 0.9; }
+  78% { opacity: 0.75; transform: translateX(145%) skewX(-16deg); }
+  100% { opacity: 0; transform: translateX(145%) skewX(-16deg); }
 }
 
 .workshop-hero__shinchan {
@@ -196,6 +244,15 @@
 
 @media (prefers-reduced-motion: reduce) {
   .workshop-hero__shinchan {
+    animation: none;
+  }
+
+  .workshop-button,
+  .workshop-button img {
+    transition: none;
+  }
+
+  .workshop-button::after {
     animation: none;
   }
 }
