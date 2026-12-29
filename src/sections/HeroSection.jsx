@@ -40,6 +40,16 @@ function HeroSection() {
   const selectedSection = hoveredSection ?? navigation[0].href
   const activeMobileIndex = navigation.findIndex((item) => item.href === activeMobileSection)
 
+  const scrollToSection = (event, href) => {
+    const target = document.querySelector(href)
+    if (!target) return
+
+    event.preventDefault()
+    window.history.replaceState(null, '', href)
+    const top = target.getBoundingClientRect().top + window.scrollY
+    window.scrollTo({ top, behavior: 'smooth' })
+  }
+
   useEffect(() => {
     const sections = navigation
       .map((item) => document.querySelector(item.href))
@@ -139,6 +149,7 @@ function HeroSection() {
               key={item.href}
               href={item.href}
               aria-current={selectedSection === item.href ? 'location' : undefined}
+              onClick={(event) => scrollToSection(event, item.href)}
               onPointerEnter={(event) => {
                 if (event.pointerType !== 'touch') setHoveredSection(item.href)
               }}
@@ -168,7 +179,10 @@ function HeroSection() {
               href={item.href}
               aria-label={item.label}
               aria-current={activeMobileSection === item.href ? 'location' : undefined}
-              onClick={() => setActiveMobileSection(item.href)}
+              onClick={(event) => {
+                setActiveMobileSection(item.href)
+                scrollToSection(event, item.href)
+              }}
             />
           ))}
         </nav>,

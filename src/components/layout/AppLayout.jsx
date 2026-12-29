@@ -1,15 +1,13 @@
+import { useLayoutEffect } from 'react'
 import { useLocation, useOutlet } from 'react-router-dom'
-import { AnimatePresence, motion } from 'framer-motion'
 
 function AppLayout() {
   const location = useLocation()
   const outlet = useOutlet()
   const routeKey = location.pathname
 
-  const finishPageTransition = (definition) => {
-    if (definition?.opacity !== 1) return
-
-    if (location.hash) {
+  useLayoutEffect(() => {
+    if (routeKey === '/' && location.hash) {
       const target = document.getElementById(decodeURIComponent(location.hash.slice(1)))
       if (target) {
         const top = target.getBoundingClientRect().top + window.scrollY - 86
@@ -17,24 +15,18 @@ function AppLayout() {
       }
       return
     }
-
-    window.scrollTo({ top: 0, behavior: 'smooth' })
-  }
+    const root = document.documentElement
+    const previousScrollBehavior = root.style.scrollBehavior
+    root.style.scrollBehavior = 'auto'
+    window.scrollTo(0, 0)
+    requestAnimationFrame(() => {
+      root.style.scrollBehavior = previousScrollBehavior
+    })
+  }, [location.hash, routeKey])
 
   return (
     <main className="app-layout">
-      <AnimatePresence mode="wait" initial={false}>
-        <motion.div
-          key={routeKey}
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: 0.36, ease: [0.22, 1, 0.36, 1] }}
-          onAnimationComplete={finishPageTransition}
-        >
-          {outlet}
-        </motion.div>
-      </AnimatePresence>
+      <div key={routeKey}>{outlet}</div>
     </main>
   )
 }

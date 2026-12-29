@@ -120,7 +120,7 @@
   top: -15%;
   bottom: -15%;
   left: 0;
-  width: 54%;
+  width: 42%;
   background: linear-gradient(
     108deg,
     transparent 18%,
@@ -130,7 +130,7 @@
     transparent 82%
   );
   content: '';
-  filter: blur(3px);
+  filter: blur(2px);
   mix-blend-mode: screen;
   opacity: 0;
   transform: translateX(-120%) skewX(-16deg);
@@ -158,7 +158,7 @@
 
 .workshop-button:hover .workshop-button__shine::after,
 .workshop-button:focus-visible .workshop-button__shine::after {
-  animation: workshop-button-glint-hover 20s linear both;
+  animation: workshop-button-glint-hover 2.5s cubic-bezier(0.2, 0.72, 0.2, 1) both;
 }
 
 @keyframes workshop-button-glint {
@@ -178,12 +178,88 @@
 .workshop-hero__shinchan {
   position: absolute;
   right: 9%;
-  bottom: 54px;
+  bottom: 8rem;
   width: clamp(105px, 10vw, 150px);
   height: auto;
   filter: drop-shadow(0 5px 4px rgb(47 43 61 / 12%));
   transform-origin: 50% 90%;
   animation: workshop-shinchan-dance 2.4s ease-in-out infinite;
+}
+
+.workshop-projects {
+  --workshop-preview-height: clamp(360px, 25vw, 680px);
+
+  position: relative;
+  overflow: hidden;
+  padding-block: 12.5rem;
+  border-top: 1px solid var(--color-divider);
+  mask-image: linear-gradient(
+    90deg,
+    transparent 0,
+    #000 4.5%,
+    #000 95.5%,
+    transparent 100%
+  );
+}
+
+.workshop-projects__track {
+  display: flex;
+  width: max-content;
+  animation: workshop-projects-loop 64s linear infinite;
+}
+
+.workshop-projects:hover .workshop-projects__track {
+  animation-play-state: paused;
+}
+
+.workshop-projects__set {
+  display: flex;
+  flex: 0 0 auto;
+  gap: clamp(20px, 1.1vw, 32px);
+  padding-right: clamp(20px, 1.1vw, 32px);
+}
+
+.workshop-project {
+  position: relative;
+  width: min(30vw, 760px);
+  height: var(--workshop-preview-height);
+  flex: 0 0 auto;
+  overflow: hidden;
+  background: #fff;
+  box-shadow: none;
+}
+
+.workshop-project__window {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: #fff;
+}
+
+.workshop-project__window > img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.workshop-project--long .workshop-project__scroll-image {
+  position: absolute;
+  inset: 0 0 auto;
+  height: auto;
+  object-fit: initial;
+  animation: workshop-project-page-scroll 32s linear infinite;
+}
+
+@keyframes workshop-projects-loop {
+  to { transform: translateX(-50%); }
+}
+
+@keyframes workshop-project-page-scroll {
+  0%, 4% { transform: translateY(0); }
+  96%, 100% {
+    transform: translateY(calc(-100% + var(--workshop-preview-height)));
+  }
 }
 
 @keyframes workshop-shinchan-dance {
@@ -246,8 +322,26 @@
 
   .workshop-hero__shinchan {
     right: 8px;
-    bottom: 26px;
+    bottom: 7rem;
     width: 105px;
+  }
+
+  .workshop-projects {
+    --workshop-preview-height: clamp(360px, 72vw, 520px);
+
+    padding-block: 6.5rem;
+  }
+
+  .workshop-project {
+    width: 76vw;
+  }
+
+  .workshop-projects__track {
+    animation-duration: 46s;
+  }
+
+  .workshop-project--long .workshop-project__scroll-image {
+    animation-duration: 26s;
   }
 }
 
@@ -263,5 +357,320 @@
 
   .workshop-button__shine::after {
     animation: none;
+  }
+
+  .workshop-projects__track,
+  .workshop-project--long .workshop-project__scroll-image {
+    animation: none;
+  }
+}
+
+/* Skills and experience panels below the project previews. */
+.workshop-details {
+  position: relative;
+  display: grid;
+  gap: clamp(36px, 4vw, 56px);
+  padding: clamp(10rem, 15vw, 16rem) clamp(28px, 5.56vw, 80px) clamp(6rem, 9.4vw, 10rem);
+  border-top: 1px solid var(--color-divider, rgb(47 43 61 / 10%));
+}
+
+.workshop-details__butterfly {
+  position: absolute;
+  top: clamp(6rem, 9vw, 132px);
+  right: clamp(28px, 6.2vw, 90px);
+  width: clamp(44px, 3.8vw, 58px);
+  height: auto;
+  pointer-events: none;
+  transform: scaleX(-1);
+  user-select: none;
+}
+
+.workshop-retro-window {
+  position: relative;
+  min-width: 0;
+  container-type: inline-size;
+}
+
+.workshop-retro-window__bg {
+  display: block;
+  width: 100%;
+  height: auto;
+  pointer-events: none;
+  user-select: none;
+}
+
+.workshop-retro-window__content {
+  position: absolute;
+  inset: 0;
+}
+
+.workshop-retro-window__bar {
+  position: absolute;
+  left: 8.1%;
+  right: 10%;
+  display: flex;
+  align-items: center;
+  color: #fff;
+}
+
+.workshop-retro-window--skills .workshop-retro-window__bar {
+  top: 2.13%;
+  height: 14.49%;
+}
+
+.workshop-retro-window--experience .workshop-retro-window__bar {
+  top: 0.68%;
+  height: 4.59%;
+}
+
+.workshop-retro-window__bar h2 {
+  margin: 0;
+  font-family: "Bitcount Prop Single Variable", "Bitcount Prop Single", monospace;
+  font-size: 2.21cqw;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  line-height: 1.1;
+}
+
+.workshop-retro-window__star,
+.workshop-retro-window__controls {
+  display: none;
+}
+
+.workshop-skills,
+.workshop-experience {
+  position: absolute;
+  left: 0.66%;
+  right: 0.74%;
+  margin: 0;
+  padding: 0 3.2cqw 0 4.4cqw;
+}
+
+.workshop-skills {
+  top: 16.61%;
+  bottom: 9%;
+  display: grid;
+  grid-template-rows: repeat(3, minmax(0, 1fr));
+}
+
+.workshop-skills__row {
+  display: grid;
+  grid-template-columns: 20.5% minmax(0, 1fr);
+  gap: 2.5cqw;
+  align-items: center;
+}
+
+.workshop-skills__row + .workshop-skills__row {
+  border-top: 1px solid #e6e5ea;
+}
+
+.workshop-skills dt {
+  color: var(--color-text-secondary, rgb(47 43 61 / 70%));
+  font-family: "Bitcount Prop Single Variable", "Bitcount Prop Single", monospace;
+  font-size: 1.62cqw;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+}
+
+.workshop-skills dd {
+  margin: 0;
+  color: var(--color-text-primary, rgb(47 43 61 / 90%));
+  font-family: var(--font-body);
+  font-size: 1.544cqw;
+  font-weight: 500;
+  line-height: 1.45;
+}
+
+.workshop-experience {
+  top: 5.27%;
+  bottom: 0.86%;
+  padding-block: 3.2cqw;
+}
+
+.workshop-experience__job + .workshop-experience__job {
+  margin-top: 2.8cqw;
+  padding-top: 2.8cqw;
+  border-top: 1px solid #e6e5ea;
+}
+
+.workshop-experience__heading {
+  display: grid;
+  grid-template-columns: 20.5% auto minmax(0, 1fr);
+  gap: 1.2cqw 2.5cqw;
+  align-items: baseline;
+}
+
+.workshop-experience__date {
+  margin: 0;
+  color: var(--color-text-secondary, rgb(47 43 61 / 70%));
+  font-family: "Bitcount Prop Single Variable", "Bitcount Prop Single", monospace;
+  font-size: 1.565cqw;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+}
+
+.workshop-experience__heading h3 {
+  margin: 0;
+  color: var(--color-text-primary, rgb(47 43 61 / 90%));
+  font-family: "Bitcount Prop Single Variable", "Bitcount Prop Single", monospace;
+  font-size: 1.96cqw;
+  font-weight: 500;
+}
+
+.workshop-experience__role {
+  margin: 0;
+  color: var(--color-text-secondary, rgb(47 43 61 / 70%));
+  font-family: var(--font-body);
+  font-size: 1.382cqw;
+  font-weight: 400;
+  font-style: italic;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.workshop-experience__job ul {
+  display: grid;
+  gap: 1.45cqw;
+  margin: 1.5cqw 0 0 calc(20.5% + 2.5cqw);
+  padding: 0 0 0 1.45cqw;
+  color: var(--color-text-secondary, rgb(47 43 61 / 70%));
+  font-family: var(--font-body);
+  font-size: 14.6px;
+  font-weight: 400;
+  line-height: 1.45;
+  list-style: circle;
+}
+
+.workshop-experience__job li::marker {
+  font-size: 1.35em;
+}
+
+@media (max-width: 680px) {
+  .workshop-details {
+    gap: 40px;
+    padding: 6.5rem 16px;
+  }
+
+  .workshop-details__butterfly {
+    top: 56px;
+    right: 20px;
+    width: 44px;
+  }
+
+  .workshop-retro-window {
+    overflow: hidden;
+    border: 2px solid #111;
+    background: #fff;
+    box-shadow: 5px 5px 0 #858585;
+  }
+
+  .workshop-retro-window__bg {
+    display: none;
+  }
+
+  .workshop-retro-window__content {
+    position: static;
+  }
+
+  .workshop-retro-window__bar,
+  .workshop-retro-window--skills .workshop-retro-window__bar,
+  .workshop-retro-window--experience .workshop-retro-window__bar {
+    position: static;
+    height: auto;
+    min-height: 54px;
+    gap: 10px;
+    padding: 10px 12px;
+    border-bottom: 3px solid #111;
+    background: linear-gradient(110deg, #7367f0, rgb(115 103 240 / 70%));
+  }
+
+  .workshop-retro-window__bar h2 {
+    font-size: clamp(13px, 3.5vw, 19px);
+    letter-spacing: 0.025em;
+  }
+
+  .workshop-retro-window__star {
+    display: inline-block;
+    flex: 0 0 auto;
+    color: #ffd437;
+    font-size: 20px;
+    line-height: 1;
+    text-shadow: 1px 2px 0 #161616;
+  }
+
+  .workshop-retro-window__controls {
+    display: flex;
+    gap: 3px;
+    margin-left: auto;
+  }
+
+  .workshop-retro-window__controls i {
+    display: grid;
+    width: 21px;
+    height: 20px;
+    place-items: center;
+    border: 2px solid #111;
+    background: linear-gradient(135deg, #fff 0%, #d8d8d8 48%, #a8a8a8 100%);
+    box-shadow: inset 2px 2px #fff, inset -2px -2px #777;
+    color: #111;
+    font-family: Arial, sans-serif;
+  font-size: 14.2px;
+    font-style: normal;
+    font-weight: 800;
+    line-height: 1;
+  }
+
+  .workshop-skills,
+  .workshop-experience {
+    position: static;
+    padding: 0 16px;
+  }
+
+  .workshop-skills {
+    display: block;
+  }
+
+  .workshop-skills__row {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    padding-block: 20px;
+  }
+
+  .workshop-skills dt,
+  .workshop-experience__date {
+    font-size: 14px;
+  }
+
+  .workshop-skills dd {
+    font-size: 15px;
+  }
+
+  .workshop-experience__job {
+    padding-block: 22px;
+  }
+
+  .workshop-experience__job + .workshop-experience__job {
+    margin-top: 0;
+    border-top: 1px solid #e6e5ea;
+  }
+
+  .workshop-experience__heading {
+    grid-template-columns: 1fr;
+    gap: 8px;
+  }
+
+  .workshop-experience__heading h3 {
+    font-size: 17px;
+  }
+
+  .workshop-experience__role {
+    font-size: 14px;
+  }
+
+  .workshop-experience__job ul {
+    gap: 12px;
+    margin: 18px 0 0;
+    padding-left: 18px;
+    font-size: 14px;
   }
 }
