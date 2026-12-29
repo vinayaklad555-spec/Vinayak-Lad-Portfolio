@@ -175,7 +175,7 @@ function WorkshopPage() {
           </article>
         </section>
         <section className="workshop-reading" aria-labelledby="workshop-reading-title">
-          <h2 id="workshop-reading-title">Reading</h2>
+          <SectionHeading title="Reading" id="workshop-reading-title" />
           <div className="workshop-reading__viewport">
             <div className="workshop-reading__track">
               {[0, 1].map((copy) => (

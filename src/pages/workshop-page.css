@@ -547,17 +547,12 @@
 
 .workshop-reading {
   overflow: hidden;
-  padding-block: clamp(7rem, 10vw, 10rem) clamp(8rem, 11vw, 11rem);
+  padding: clamp(10rem, 15vw, 16rem) clamp(28px, 5.56vw, 80px) clamp(6rem, 9.4vw, 10rem);
   border-top: 1px solid var(--color-divider, rgb(47 43 61 / 10%));
 }
 
-.workshop-reading > h2 {
-  margin: 0 0 clamp(5rem, 8vw, 8rem) 4.5%;
-  color: var(--color-ink);
-  font-family: var(--font-display);
-  font-size: clamp(4.5rem, 7vw, 7.5rem);
-  font-weight: 400;
-  line-height: 1;
+.workshop-reading .section-title {
+  margin-bottom: clamp(3rem, 5vw, 5rem);
 }
 
 .workshop-reading__viewport {
@@ -582,7 +577,7 @@
 }
 
 .workshop-book {
-  width: clamp(230px, 15vw, 300px);
+  width: clamp(160px, 10.5vw, 220px);
   flex: 0 0 auto;
 }
 
@@ -594,10 +589,10 @@
 }
 
 .workshop-book h3 {
-  margin: 20px 0 4px;
+  margin: 14px 0 3px;
   color: var(--color-text-primary);
   font-family: var(--font-body);
-  font-size: clamp(1.25rem, 1.55vw, 1.75rem);
+  font-size: clamp(1rem, 1.15vw, 1.25rem);
   font-weight: 600;
   line-height: 1.25;
 }
@@ -606,7 +601,7 @@
   margin: 0;
   color: var(--color-text-subtitle);
   font-family: var(--font-body);
-  font-size: clamp(1.1rem, 1.3vw, 1.5rem);
+  font-size: clamp(0.9rem, 1vw, 1.1rem);
   font-weight: 500;
   line-height: 1.4;
 }
@@ -617,25 +612,24 @@
 
 @media (max-width: 680px) {
   .workshop-reading {
-    padding-block: 5rem 6rem;
+    padding: 6.5rem 16px;
   }
 
-  .workshop-reading > h2 {
-    margin: 0 20px 3rem;
-    font-size: clamp(3.5rem, 16vw, 5rem);
+  .workshop-reading .section-title {
+    margin-bottom: 3rem;
   }
 
   .workshop-book {
-    width: 190px;
+    width: 160px;
   }
 
   .workshop-book h3 {
     margin-top: 14px;
-    font-size: 18px;
+    font-size: 16px;
   }
 
   .workshop-book p {
-    font-size: 15px;
+    font-size: 14px;
   }
 
   .workshop-details {
