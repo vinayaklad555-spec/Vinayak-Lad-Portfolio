@@ -631,8 +631,9 @@
 }
 
 .workshop-favorites__album {
-  width: calc(100% + 24px);
-  margin-right: -24px;
+  width: calc(100% + 16px);
+  max-width: none;
+  margin-right: -16px;
   height: auto;
 }
 
