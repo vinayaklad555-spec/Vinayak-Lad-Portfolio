@@ -19,6 +19,9 @@ import bookAsami from '../assets/Mockup-3.svg'
 import bookFakira from '../assets/Mockup-4.svg'
 import bookAikSakhe from '../assets/Mockup-5.svg'
 import bookDost from '../assets/Mockup-6.svg'
+import recentAlbumOne from '../assets/Album 1.svg'
+import recentAlbumTwo from '../assets/Album 2.svg'
+import recentAlbumThree from '../assets/Album 3.svg'
 import SectionHeading from '../components/ui/SectionHeading.jsx'
 import SectionDescription from '../components/ui/SectionDescription.jsx'
 import SiteHeader from '../components/layout/SiteHeader.jsx'
@@ -70,6 +73,8 @@ const books = [
   { title: 'Aik Sakhe', author: 'Va Pu Kale', image: bookAikSakhe },
   { title: 'Dost', author: 'Va Pu Kale', image: bookDost },
 ]
+
+const recentAlbums = [recentAlbumOne, recentAlbumTwo, recentAlbumThree]
 
 function WorkshopPage() {
   return (
@@ -190,6 +195,20 @@ function WorkshopPage() {
                 </div>
               ))}
             </div>
+          </div>
+        </section>
+        <section className="workshop-favorites" aria-labelledby="workshop-favorites-title">
+          <SectionHeading title="Recent fav" id="workshop-favorites-title" />
+          <div className="workshop-favorites__grid">
+            {recentAlbums.map((album, index) => (
+              <img
+                className="workshop-favorites__album"
+                key={album}
+                src={album}
+                alt={`Recent favorite album ${index + 1}`}
+                loading="lazy"
+              />
+            ))}
           </div>
         </section>
       </main>
