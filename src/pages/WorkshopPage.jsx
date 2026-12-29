@@ -12,6 +12,13 @@ import greenSwiftProject from '../assets/Green swift.png'
 import handIphonePreview from '../assets/Hand and iPhone 16 Pro preview.gif'
 import whatIBringBg from '../assets/What I bring BG.svg'
 import experienceBg from '../assets/Expreience BG.svg'
+import bookYayati from '../assets/Mockup.svg'
+import bookApurvai from '../assets/Mockup-1.svg'
+import bookVyakti from '../assets/Mockup-2.svg'
+import bookAsami from '../assets/Mockup-3.svg'
+import bookFakira from '../assets/Mockup-4.svg'
+import bookAikSakhe from '../assets/Mockup-5.svg'
+import bookDost from '../assets/Mockup-6.svg'
 import SectionHeading from '../components/ui/SectionHeading.jsx'
 import SectionDescription from '../components/ui/SectionDescription.jsx'
 import SiteHeader from '../components/layout/SiteHeader.jsx'
@@ -52,6 +59,16 @@ const experience = [
       'Managed the end-to-end design process independently, from understanding requirements to delivering final design assets.',
     ],
   },
+]
+
+const books = [
+  { title: 'Yayati', author: 'V. S. Khandekar', image: bookYayati },
+  { title: 'Apurvai', author: 'Pu La Deshpande', image: bookApurvai },
+  { title: 'Vyakti Ani Valli', author: 'Pu La Deshpande', image: bookVyakti },
+  { title: 'Asa Mi Asami', author: 'Pu La Deshpande', image: bookAsami },
+  { title: 'Fakira', author: 'Anna Bhau Sathe', image: bookFakira },
+  { title: 'Aik Sakhe', author: 'Va Pu Kale', image: bookAikSakhe },
+  { title: 'Dost', author: 'Va Pu Kale', image: bookDost },
 ]
 
 function WorkshopPage() {
@@ -156,6 +173,24 @@ function WorkshopPage() {
               </div>
             </div>
           </article>
+        </section>
+        <section className="workshop-reading" aria-labelledby="workshop-reading-title">
+          <h2 id="workshop-reading-title">Reading</h2>
+          <div className="workshop-reading__viewport">
+            <div className="workshop-reading__track">
+              {[0, 1].map((copy) => (
+                <div className="workshop-reading__set" key={copy} aria-hidden={copy === 1}>
+                  {books.map((book) => (
+                    <article className="workshop-book" key={`${copy}-${book.title}`}>
+                      <img src={book.image} alt={`${book.title} book cover`} />
+                      <h3>{book.title}</h3>
+                      <p>{book.author}</p>
+                    </article>
+                  ))}
+                </div>
+              ))}
+            </div>
+          </div>
         </section>
       </main>
       <ContactSection />

@@ -545,7 +545,99 @@
   font-size: 1.35em;
 }
 
+.workshop-reading {
+  overflow: hidden;
+  padding-block: clamp(7rem, 10vw, 10rem) clamp(8rem, 11vw, 11rem);
+  border-top: 1px solid var(--color-divider, rgb(47 43 61 / 10%));
+}
+
+.workshop-reading > h2 {
+  margin: 0 0 clamp(5rem, 8vw, 8rem) 4.5%;
+  color: var(--color-ink);
+  font-family: var(--font-display);
+  font-size: clamp(4.5rem, 7vw, 7.5rem);
+  font-weight: 400;
+  line-height: 1;
+}
+
+.workshop-reading__viewport {
+  overflow: hidden;
+  mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent);
+}
+
+.workshop-reading__track {
+  display: flex;
+  width: max-content;
+  animation: workshop-reading-loop 48s linear infinite;
+}
+
+.workshop-reading__viewport:hover .workshop-reading__track {
+  animation-play-state: paused;
+}
+
+.workshop-reading__set {
+  display: flex;
+  gap: clamp(24px, 2.2vw, 36px);
+  padding-right: clamp(24px, 2.2vw, 36px);
+}
+
+.workshop-book {
+  width: clamp(230px, 15vw, 300px);
+  flex: 0 0 auto;
+}
+
+.workshop-book img {
+  width: 100%;
+  aspect-ratio: 227 / 299;
+  object-fit: cover;
+  filter: drop-shadow(0 14px 15px rgb(47 43 61 / 16%));
+}
+
+.workshop-book h3 {
+  margin: 20px 0 4px;
+  color: var(--color-text-primary);
+  font-family: var(--font-body);
+  font-size: clamp(1.25rem, 1.55vw, 1.75rem);
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+.workshop-book p {
+  margin: 0;
+  color: var(--color-text-subtitle);
+  font-family: var(--font-body);
+  font-size: clamp(1.1rem, 1.3vw, 1.5rem);
+  font-weight: 500;
+  line-height: 1.4;
+}
+
+@keyframes workshop-reading-loop {
+  to { transform: translateX(-50%); }
+}
+
 @media (max-width: 680px) {
+  .workshop-reading {
+    padding-block: 5rem 6rem;
+  }
+
+  .workshop-reading > h2 {
+    margin: 0 20px 3rem;
+    font-size: clamp(3.5rem, 16vw, 5rem);
+  }
+
+  .workshop-book {
+    width: 190px;
+  }
+
+  .workshop-book h3 {
+    margin-top: 14px;
+    font-size: 18px;
+  }
+
+  .workshop-book p {
+    font-size: 15px;
+  }
+
   .workshop-details {
     gap: 40px;
     padding: 6.5rem 16px;
