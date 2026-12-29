@@ -1,7 +1,9 @@
 <svg width="417" height="457" viewBox="0 0 417 457" fill="none" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
-<style>@keyframes vinyl-spin{to{transform:rotate(360deg)}}.vinyl-disc{transform-box:view-box;transform-origin:257.5px 227.8px;animation:vinyl-spin 12s linear infinite}@media(prefers-reduced-motion:reduce){.vinyl-disc{animation:none}}</style>
+
 
 <g class="vinyl-disc" filter="url(#filter0_d_13104_12505)">
+<animateTransform attributeName="transform" attributeType="XML" type="rotate" from="0 257.5 227.8" to="360 257.5 227.8" dur="10s" repeatCount="indefinite"/>
+
 <circle cx="257.494" cy="227.801" r="141.928" fill="url(#paint0_linear_13104_12505)" stroke-width="1.34211" stroke="#5C6878"/>
 <circle cx="257.491" cy="227.801" r="131.401" stroke-width="0.587172" stroke="#B2BDCA" stroke-opacity="0.13"/>
 <circle cx="257.492" cy="227.8" r="124.69" stroke-width="0.587172" stroke="#B2BDCA" stroke-opacity="0.07"/>
