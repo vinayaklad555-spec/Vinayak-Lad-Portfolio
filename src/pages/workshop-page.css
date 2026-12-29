@@ -625,11 +625,12 @@
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   align-items: center;
-  gap: clamp(24px, 3vw, 48px);
+  gap: clamp(16px, 1.4vw, 24px);
 }
 
 .workshop-favorites__album {
-  width: 100%;
+  width: calc(100% + 12px);
+  margin-right: -12px;
   height: auto;
 }
 
@@ -645,6 +646,11 @@
   .workshop-favorites__grid {
     grid-template-columns: 1fr;
     gap: 24px;
+  }
+
+  .workshop-favorites__album {
+    width: 100%;
+    margin-right: 0;
   }
 
   .workshop-reading .section-title {
