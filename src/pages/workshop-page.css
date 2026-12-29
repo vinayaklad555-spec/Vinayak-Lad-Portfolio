@@ -590,6 +590,7 @@
 
 .workshop-book h3 {
   margin: 14px 0 3px;
+  padding-left: 9.3%;
   color: var(--color-text-primary);
   font-family: var(--font-body);
   font-size: clamp(1rem, 1.15vw, 1.25rem);
@@ -599,6 +600,7 @@
 
 .workshop-book p {
   margin: 0;
+  padding-left: 9.3%;
   color: var(--color-text-subtitle);
   font-family: var(--font-body);
   font-size: clamp(0.9rem, 1vw, 1.1rem);
