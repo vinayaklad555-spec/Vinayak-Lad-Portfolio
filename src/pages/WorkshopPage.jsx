@@ -74,7 +74,11 @@ const books = [
   { title: 'Dost', author: 'Va Pu Kale', image: bookDost },
 ]
 
-const recentAlbums = [recentAlbumOne, recentAlbumTwo, recentAlbumThree]
+const recentAlbums = [
+  { image: recentAlbumOne, title: 'Luv Is Rage 2', artist: 'Lil Uzi Vert' },
+  { image: recentAlbumTwo, title: 'True 2 Myself', artist: 'Lil Tjay' },
+  { image: recentAlbumThree, title: 'My Turn', artist: 'Lil Baby' },
+]
 
 function WorkshopPage() {
   return (
@@ -200,12 +204,12 @@ function WorkshopPage() {
         <section className="workshop-favorites" aria-labelledby="workshop-favorites-title">
           <SectionHeading title="Recent fav" id="workshop-favorites-title" />
           <div className="workshop-favorites__grid">
-            {recentAlbums.map((album, index) => (
+            {recentAlbums.map((album) => (
               <img
                 className="workshop-favorites__album"
-                key={album}
-                src={album}
-                alt={`Recent favorite album ${index + 1}`}
+                key={album.title}
+                src={album.image}
+                alt={`${album.title} by ${album.artist}`}
                 loading="lazy"
               />
             ))}
