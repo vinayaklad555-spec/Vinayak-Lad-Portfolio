@@ -547,7 +547,7 @@
 
 .workshop-reading {
   overflow: hidden;
-  padding: clamp(10rem, 15vw, 16rem) clamp(28px, 5.56vw, 80px) clamp(6rem, 9.4vw, 10rem);
+  padding: clamp(6rem, 9.4vw, 10rem) clamp(28px, 5.56vw, 80px);
   border-top: 1px solid var(--color-divider, rgb(47 43 61 / 10%));
 }
 
@@ -613,7 +613,7 @@
 }
 
 .workshop-favorites {
-  padding: clamp(10rem, 15vw, 16rem) clamp(28px, 5.56vw, 80px) clamp(6rem, 9.4vw, 10rem);
+  padding: clamp(6rem, 9.4vw, 10rem) clamp(28px, 5.56vw, 80px);
   border-top: 1px solid var(--color-divider, rgb(47 43 61 / 10%));
 }
 
