@@ -572,8 +572,8 @@
 
 .workshop-reading__set {
   display: flex;
-  gap: clamp(24px, 2.2vw, 36px);
-  padding-right: clamp(24px, 2.2vw, 36px);
+  gap: clamp(16px, 1.4vw, 24px);
+  padding-right: clamp(16px, 1.4vw, 24px);
 }
 
 .workshop-book {
