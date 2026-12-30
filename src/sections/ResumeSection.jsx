@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { flushSync } from 'react-dom'
 import backPanel from '../assets/Back Panel.svg'
 import albumCover from '../assets/Album Cover.svg'
 import hydr8 from '../assets/Hydr8.svg'
@@ -7,11 +8,26 @@ import frontGlass from '../assets/Front Glass.svg'
 import stickers from '../assets/Stickers.svg'
 import blueButterfly from '../assets/Animated Blue Butterfly Wingbeats (1).gif'
 import SectionHeading from '../components/ui/SectionHeading.jsx'
-import { Link } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import './folder-transition.css'
 
 function ResumeSection() {
+  const navigate = useNavigate()
   const [isFolderOpen, setIsFolderOpen] = useState(false)
+
+  const openWorkshop = (event) => {
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+
+    event.preventDefault()
+    const goToWorkshop = () => flushSync(() => navigate('/workshop'))
+
+    if (typeof document.startViewTransition === 'function') {
+      document.startViewTransition(goToWorkshop)
+      return
+    }
+
+    goToWorkshop()
+  }
 
   return (
     <section className="resume section-wrap" id="resume" aria-labelledby="resume-title">
@@ -21,8 +37,8 @@ function ResumeSection() {
       <img className="resume__butterfly" src={blueButterfly} alt="" aria-hidden="true" />
       <Link
         to="/workshop"
-        viewTransition
         className={`resume__folder${isFolderOpen ? ' is-open' : ''}`}
+        onClick={openWorkshop}
         onPointerEnter={(event) => { if (event.pointerType !== 'touch') setIsFolderOpen(true) }}
         onPointerLeave={() => setIsFolderOpen(false)}
         onFocus={() => setIsFolderOpen(true)}
