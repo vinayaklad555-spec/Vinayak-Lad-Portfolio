@@ -27,6 +27,12 @@ function ResumePage() {
           >
             <img className="resume-screen__paper-image" src={resumePreview} alt="Resume preview" />
           </a>
+          <img
+            className="resume-screen__typewriter-front"
+            src={resumeTypewriter}
+            alt=""
+            aria-hidden="true"
+          />
           <img className="resume-screen__gradient" src={resumeGradient} alt="" aria-hidden="true" />
         </div>
         <div className="resume-screen__actions" aria-label="Resume PDF actions">
