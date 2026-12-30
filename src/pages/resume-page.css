@@ -48,7 +48,8 @@
   left: 13.11%;
   display: block;
   width: 73.81%;
-  aspect-ratio: 1696 / 2400;
+  aspect-ratio: 664.286 / 971.309;
+  background: #fff;
   transform-origin: center top;
   transition: transform 200ms ease, filter 200ms ease;
 }
