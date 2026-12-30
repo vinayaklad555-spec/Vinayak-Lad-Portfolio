@@ -1,4 +1,5 @@
 import SiteHeader from '../components/layout/SiteHeader.jsx'
+import ContactSection from '../sections/ContactSection.jsx'
 import resumeTypewriter from '../assets/Resume Typerwriter.svg'
 import resumeGradient from '../assets/Rectangle gradient.svg'
 import resumePdf from '../assets/Vinayak-Lad-Resume.pdf'
@@ -44,6 +45,7 @@ function ResumePage() {
           </a>
         </div>
       </section>
+      <ContactSection />
     </div>
   )
 }
