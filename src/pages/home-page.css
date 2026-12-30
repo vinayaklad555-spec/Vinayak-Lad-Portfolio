@@ -622,6 +622,21 @@
   width: 59%;
 }
 
+.resume__folder.is-navigating .resume__folder-album {
+  transition-duration: 420ms;
+  transition-delay: 0ms;
+}
+
+.resume__folder.is-navigating .resume__folder-hydr8 {
+  transition-duration: 420ms;
+  transition-delay: 60ms;
+}
+
+.resume__folder.is-navigating .resume__folder-lokalogy {
+  transition-duration: 420ms;
+  transition-delay: 120ms;
+}
+
 .resume__glass-clip-defs {
   position: absolute;
   width: 0;
