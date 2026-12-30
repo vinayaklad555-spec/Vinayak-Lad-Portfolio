@@ -48,16 +48,16 @@ function SiteHeader({ revealAfterHero = false }) {
       aria-hidden={revealAfterHero && !isVisible}
     >
       <div className="site-header__inner">
-        <Link className="site-header__brand" to="/" onClick={returnToHome} aria-label="Vinayak Lad home">
+        <Link className="site-header__brand" to="/" viewTransition onClick={returnToHome} aria-label="Vinayak Lad home">
           <span className="site-header__mark">
             <img src={logoMark} alt="" />
           </span>
           <span className="site-header__name">VINAYAK LAD</span>
         </Link>
         <nav className="site-header__nav" aria-label="Main navigation">
-          <Link to="/#work-title" onClick={scrollToRecentWork}>WORK</Link>
-          <Link to="/workshop">WORKSHOP</Link>
-          <Link className="site-header__resume" to="/resume">RESUME</Link>
+          <Link to="/#work-title" viewTransition onClick={scrollToRecentWork}>WORK</Link>
+          <Link to="/workshop" viewTransition>WORKSHOP</Link>
+          <Link className="site-header__resume" to="/resume" viewTransition>RESUME</Link>
         </nav>
       </div>
     </header>
