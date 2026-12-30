@@ -2,6 +2,7 @@ import SiteHeader from '../components/layout/SiteHeader.jsx'
 import resumeTypewriter from '../assets/Resume Typerwriter.svg'
 import resumeGradient from '../assets/Rectangle gradient.svg'
 import resumePdf from '../assets/Vinayak-Lad-Resume.pdf'
+import resumePreview from '../assets/Vinayak-Lad-Resume-preview.png'
 import blueButterfly from '../assets/Animated Blue Butterfly Wingbeats (1).gif'
 import './resume-page.css'
 
@@ -15,8 +16,17 @@ function ResumePage() {
           <img
             className="resume-screen__typewriter"
             src={resumeTypewriter}
-            alt="Vinayak Lad’s resume displayed on a blue vintage typewriter"
+            alt="Blue vintage typewriter with blank paper"
           />
+          <a
+            className="resume-screen__paper"
+            href={resumePdf}
+            target="_blank"
+            rel="noreferrer"
+            aria-label="Open Vinayak Lad’s complete resume PDF in a new tab"
+          >
+            <img className="resume-screen__paper-image" src={resumePreview} alt="Resume preview" />
+          </a>
           <img className="resume-screen__gradient" src={resumeGradient} alt="" aria-hidden="true" />
         </div>
         <div className="resume-screen__actions" aria-label="Resume PDF actions">
