@@ -1,56 +1,41 @@
-import { useState } from 'react'
-import backPanel from '../assets/Back Panel.svg'
-import albumCover from '../assets/Album Cover.svg'
-import hydr8 from '../assets/Hydr8.svg'
-import lokalogy from '../assets/Lokalogy.svg'
-import frontGlass from '../assets/Front Glass.svg'
-import stickers from '../assets/Stickers.svg'
-import blueButterfly from '../assets/Animated Blue Butterfly Wingbeats (1).gif'
+import { motion, useReducedMotion } from 'framer-motion'
+import typewriter from '../assets/Retro Blue Typewriter Resume Template.png'
+import resumePreview from '../assets/vinayak-resume.png'
+import resumePdf from '../assets/Vinayak Lad - Product Designer Resume (1).pdf'
 import SectionHeading from '../components/ui/SectionHeading.jsx'
-import { Link } from 'react-router-dom'
 
 function ResumeSection() {
-  const [isFolderOpen, setIsFolderOpen] = useState(false)
+  const reduceMotion = useReducedMotion()
 
   return (
-    <section className="resume section-wrap" id="resume" aria-labelledby="resume-title">
+    <motion.section
+      className="resume section-wrap"
+      id="resume"
+      aria-labelledby="resume-title"
+      initial={reduceMotion ? false : { opacity: 0, y: 24 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.16 }}
+      transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+    >
       <div className="resume__heading">
-        <SectionHeading title="Some other work" id="resume-title" />
+        <SectionHeading title="Resume" id="resume-title" />
       </div>
-      <img className="resume__butterfly" src={blueButterfly} alt="" aria-hidden="true" />
-      <Link
-        to="/workshop"
-        className={`resume__folder${isFolderOpen ? ' is-open' : ''}`}
-        onPointerEnter={(event) => { if (event.pointerType !== 'touch') setIsFolderOpen(true) }}
-        onPointerLeave={() => setIsFolderOpen(false)}
-        onFocus={() => setIsFolderOpen(true)}
-        onBlur={(event) => {
-          if (!event.currentTarget.contains(event.relatedTarget)) setIsFolderOpen(false)
-        }}
-        aria-label="Open the Workshop page"
-      >
-        <img className="resume__back-panel" src={backPanel} alt="" />
-        <div className="resume__folder-album-wrap">
-          <img className="resume__folder-album" src={albumCover} alt="" />
-          <img className="resume__folder-hydr8" src={hydr8} alt="" />
-          <img className="resume__folder-lokalogy" src={lokalogy} alt="" />
-        </div>
-        <svg className="resume__glass-clip-defs" aria-hidden="true" focusable="false">
-          <defs>
-            <clipPath id="resume-glass-clip" clipPathUnits="objectBoundingBox">
-              <path d="M0 .12C0 .05 .028 0 .065 0H.345C.418 0 .426 .162 .502 .162H.935C.971 .162 1 .211 1 .273V.89C1 .951 .971 1 .935 1H.065C.028 1 0 .951 0 .89V.12Z" />
-            </clipPath>
-          </defs>
-        </svg>
-        <div className="resume__glass-blur" aria-hidden="true" />
-        <img className="resume__front-glass" src={frontGlass} alt="" />
-        <img className="resume__stickers" src={stickers} alt="" />
-      </Link>
-      <div className="resume__copy project-card__caption">
-        <h3>The Creative Corner</h3>
-        <p className="project-card__description">A little collection of things I love, explore and enjoy beyond pixels. From side projects and favourite reads to music, art and random creative experiments.</p>
+      <div className="resume__composition">
+        <img className="resume__typewriter" src={typewriter} alt="Pastel blue vintage typewriter with a resume on its paper" />
+        <a
+          className="resume__paper-link"
+          href={resumePdf}
+          target="_blank"
+          rel="noreferrer"
+          aria-label="Open Vinayak Lad’s complete resume PDF in a new tab"
+        >
+          <img className="resume__paper-preview" src={resumePreview} alt="Preview of Vinayak Lad’s resume" />
+        </a>
       </div>
-    </section>
+      <a className="resume__open-link" href={resumePdf} target="_blank" rel="noreferrer">
+        View full resume <span aria-hidden="true">↗</span>
+      </a>
+    </motion.section>
   )
 }
 
