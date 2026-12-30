@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useState } from 'react'
 import backPanel from '../assets/Back Panel.svg'
 import albumCover from '../assets/Album Cover.svg'
 import hydr8 from '../assets/Hydr8.svg'
@@ -7,28 +7,11 @@ import frontGlass from '../assets/Front Glass.svg'
 import stickers from '../assets/Stickers.svg'
 import blueButterfly from '../assets/Animated Blue Butterfly Wingbeats (1).gif'
 import SectionHeading from '../components/ui/SectionHeading.jsx'
-import { Link, useNavigate } from 'react-router-dom'
+import { Link } from 'react-router-dom'
+import './folder-transition.css'
 
 function ResumeSection() {
-  const navigate = useNavigate()
   const [isFolderOpen, setIsFolderOpen] = useState(false)
-  const [isNavigating, setIsNavigating] = useState(false)
-  const navigationTimer = useRef(null)
-
-  useEffect(() => () => window.clearTimeout(navigationTimer.current), [])
-
-  const openWorkshop = (event) => {
-    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
-
-    event.preventDefault()
-    if (isNavigating) return
-
-    setIsFolderOpen(true)
-    setIsNavigating(true)
-    navigationTimer.current = window.setTimeout(() => {
-      navigate('/workshop', { viewTransition: true })
-    }, 560)
-  }
 
   return (
     <section className="resume section-wrap" id="resume" aria-labelledby="resume-title">
@@ -38,10 +21,10 @@ function ResumeSection() {
       <img className="resume__butterfly" src={blueButterfly} alt="" aria-hidden="true" />
       <Link
         to="/workshop"
-        className={`resume__folder${isFolderOpen || isNavigating ? ' is-open' : ''}${isNavigating ? ' is-navigating' : ''}`}
-        onClick={openWorkshop}
+        viewTransition
+        className={`resume__folder${isFolderOpen ? ' is-open' : ''}`}
         onPointerEnter={(event) => { if (event.pointerType !== 'touch') setIsFolderOpen(true) }}
-        onPointerLeave={() => { if (!isNavigating) setIsFolderOpen(false) }}
+        onPointerLeave={() => setIsFolderOpen(false)}
         onFocus={() => setIsFolderOpen(true)}
         onBlur={(event) => {
           if (!event.currentTarget.contains(event.relatedTarget)) setIsFolderOpen(false)
