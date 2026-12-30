@@ -1,9 +1,9 @@
+import { Link } from 'react-router-dom'
 import monarchButterfly from '../assets/Animated Monarch Butterfly Flap Cycle.gif'
 import blueButterfly from '../assets/Animated Blue Butterfly Wingbeats (1).gif'
 import shinchan from '../assets/Shinchan gif.svg'
 import resumeButton from '../assets/Dowonload Reusme button State=Primary.svg'
 import resumeButtonHover from '../assets/Dowonload Reusme button State=hover.svg'
-import resumePdf from '../assets/Vinayak Lad - Product Designer Resume (1).pdf'
 import emailButton from '../assets/Email me button State=Secondary.svg'
 import emailButtonHover from '../assets/Email me button State=Hover.svg'
 import lokalogyProject from '../assets/Lokalogy full project.png'
@@ -92,11 +92,11 @@ function WorkshopPage() {
             A home for side projects, spontaneous ideas, and creative rabbit holes. Think of it as a living design dump where I explore, create, and occasionally obsess over new directions. Scroll down to discover more of the work that fuels my curiosity.
           </SectionDescription>
           <div className="workshop-hero__actions">
-            <a className="workshop-button" href={resumePdf} target="_blank" rel="noreferrer" aria-label="Open resume PDF in a new tab">
+            <Link className="workshop-button" to="/resume" aria-label="Open resume page">
               <img className="workshop-button__default" src={resumeButton} alt="" />
               <img className="workshop-button__hover" src={resumeButtonHover} alt="" />
               <span className="workshop-button__shine" aria-hidden="true" />
-            </a>
+            </Link>
             <a className="workshop-button" href="mailto:vinayaklad796@gmail.com" aria-label="Email me">
               <img className="workshop-button__default" src={emailButton} alt="" />
               <img className="workshop-button__hover" src={emailButtonHover} alt="" />

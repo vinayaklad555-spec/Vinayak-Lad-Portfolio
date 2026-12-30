@@ -21,7 +21,7 @@ const navigation = [
   { label: 'Home', href: '#home' },
   { label: 'About Me', href: '#about' },
   { label: 'Work', href: '#work' },
-  { label: 'Resume', href: '#resume' },
+  { label: 'Resume', href: '/resume' },
   { label: 'Contact', href: '#contact' },
 ]
 
@@ -41,6 +41,8 @@ function HeroSection() {
   const activeMobileIndex = navigation.findIndex((item) => item.href === activeMobileSection)
 
   const scrollToSection = (event, href) => {
+    if (!href.startsWith('#')) return
+
     const target = document.querySelector(href)
     if (!target) return
 
@@ -52,6 +54,7 @@ function HeroSection() {
 
   useEffect(() => {
     const sections = navigation
+      .filter((item) => item.href.startsWith('#'))
       .map((item) => document.querySelector(item.href))
       .filter(Boolean)
 
