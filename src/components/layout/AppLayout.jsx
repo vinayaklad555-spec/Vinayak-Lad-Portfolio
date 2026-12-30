@@ -26,7 +26,7 @@ function AppLayout() {
 
   return (
     <main className="app-layout">
-      <div key={routeKey}>{outlet}</div>
+      <div className="app-layout__route" key={routeKey}>{outlet}</div>
     </main>
   )
 }
